@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Kuzhuget — iOS & AI Engineer</title>
+  <meta name="description" content="Portfolio of Ali Kuzhuget — iOS Software Engineer, AI/NLP engineer, and language technology builder." />
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #5f6675;
+      --line: #e6e8ef;
+      --accent: #2563eb;
+      --accent-soft: #e8f0ff;
+      --dark: #0f172a;
+      --radius: 24px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #eaf2ff 0, transparent 34%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 248, 251, 0.78);
+      border-bottom: 1px solid rgba(230, 232, 239, 0.8);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      padding: 96px 0 60px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.14);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 6.2vw, 74px);
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      font-weight: 820;
+      max-width: 12ch;
+      text-wrap: balance;
+    }
+
+    .lead {
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 20px;
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 650;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .button.primary {
+      background: var(--dark);
+      color: white;
+      border-color: var(--dark);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(230, 232, 239, 0.9);
+      border-radius: 32px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #111827, #2563eb);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.08em;
+      margin-bottom: 24px;
+    }
+
+    .profile-card h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .profile-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .quick-list {
+      margin-top: 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .quick-item {
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section { padding: 54px 0; }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .section-title p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.035em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .app-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .app-media {
+      aspect-ratio: 16 / 9;
+      background: #eef2f7;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .app-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .app-card:hover .app-media img { transform: scale(1.025); }
+
+    .app-body { padding: 22px; }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .year-pill {
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .app-tagline {
+      color: var(--text) !important;
+      margin-bottom: 8px !important;
+      font-weight: 580;
+    }
+
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .small-link {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 650;
+      background: white;
+    }
+
+    .small-link:hover { border-color: var(--dark); }
+
+    .credential-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff, #eef5ff);
+    }
+
+    .badge-stack {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge-pill {
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 18px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .date {
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline-item p { margin: 0; color: var(--muted); }
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      border-radius: 36px;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact h2 {
+      margin: 0 0 10px;
+      font-size: 38px;
+      letter-spacing: -0.06em;
+    }
+
+    .contact p {
+      margin: 0;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+
+    .contact .button {
+      background: white;
+      color: var(--dark);
+      border-color: white;
+      box-shadow: none;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 34px 0 50px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .contact, .credential-card { grid-template-columns: 1fr; }
+      .grid, .app-grid { grid-template-columns: 1fr; }
+      .badge-stack { justify-content: flex-start; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .section-title { display: block; }
+      .section-title p { margin-top: 10px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#top" class="brand">Ali Kuzhuget</a>
+        <div class="nav-links">
+          <a href="#apps">Apps</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#credentials">Credentials</a>
+          <a href="#impact">Impact</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Senior iOS Engineer · AI/NLP · Product & Platform Systems</div>
+        <h1>Engineering iOS products, AI tools, and language technology systems.</h1>
+        <p class="lead">
+          I’m Ali Kuzhuget, a Senior Software Engineer with 10+ years of experience building production iOS, cross-platform, fintech, real-time, and AI-enabled products. I lead features from architecture and API contracts to implementation, release, and production stability.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects</a>
+          <a class="button" href="mailto:agisight@gmail.com">Contact me</a>
+          <a class="button" href="https://www.linkedin.com/in/ali-kuzhuget" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="button" href="https://github.com/alikzhuget" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="avatar">AK</div>
+        <h2>Senior iOS / Software Engineer</h2>
+        <p>Swift · UIKit · SwiftUI · Core ML · Flutter · Python · NLP · Fintech · CI/CD</p>
+        <div class="quick-list">
+          <div class="quick-item">10+ years building production mobile and platform systems</div>
+          <div class="quick-item">Enterprise clients include Bayer, L’Oréal, and Abbott</div>
+          <div class="quick-item">Added Tuvan to AI translation systems including Google, Yandex, and Tyvan.ru</div>
+          <div class="quick-item">CI/CD and platform improvements increased delivery efficiency by 50%+</div>
+          <div class="quick-item">Google Skills Diamond League profile with Cloud, AI, ML, NLP, BigQuery, and Gemini badges</div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="apps">
+      <div class="container">
+        <div class="section-title">
+          <h2>Mobile apps portfolio</h2>
+          <p>Selected shipped apps and product systems across audio, music, fintech, CRM, maps, booking, coffee ordering, and language keyboards.</p>
+        </div>
+
+        <div class="app-grid">
+          <article class="card app-card">
+            <div class="app-media"><img src="content/lim-coffee.png" alt="LIM Coffee app screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>LIM Coffee</h3><span class="year-pill">2022</span></div>
+              <p class="app-tagline">Order-ahead coffee with promos, map discovery, and QR pickup.</p>
+              <p>Cross-platform Flutter product with secure checkout, 3DS flows, QR validation, real-time capacity, deep links, and Firebase-backed analytics.</p>
+              <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">Payments</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/lim-coffee/id6743636718" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=com.lim.coffee" target="_blank" rel="noreferrer">Google Play</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/yurta.png" alt="Yurta App screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Yurta App</h3><span class="year-pill">2022</span></div>
+              <p class="app-tagline">Travel, booking, QR tickets, and secure payment flows.</p>
+              <p>Mobile service platform with yurt and hotel bookings, encrypted QR check-in, offline tickets, multi-currency support, and banking integrations.</p>
+              <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Tinkoff</span><span class="tag">QR</span><span class="tag">Architecture</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/ru/app/yurta-app/id1635045833" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=site.yurta.app.yurta_app" target="_blank" rel="noreferrer">Google Play</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/rf-keyboards.png" alt="RF Keyboards screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>RF Keyboards</h3><span class="year-pill">2023–2026</span></div>
+              <p class="app-tagline">System-style Cyrillic keyboards for 50+ languages.</p>
+              <p>Keyboard layouts, language datasets, long-press prioritization, CLDR-oriented specifications, and iOS/macOS/Android input research.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">CLDR</span><span class="tag">Keyboards</span></div>
+              <div class="link-row"><a class="small-link" href="https://testflight.apple.com/join/BS6VkPu2" target="_blank" rel="noreferrer">TestFlight</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/ct-mobile.png" alt="CT Mobile screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>CT Mobile for Salesforce</h3><span class="year-pill">2021–2023</span></div>
+              <p class="app-tagline">Enterprise CRM mobility for global clients.</p>
+              <p>Enterprise iOS platform work with workflow modules, offline-first CRM features, reusable components, backend API contracts, and production delivery.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">Objective-C</span><span class="tag">CRM</span><span class="tag">Enterprise</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/ct-mobile-for-salesforce/id1234947996" target="_blank" rel="noreferrer">App Store</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/dj-mix-pads.png" alt="DJ Mix Pads screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>DJ Mix Pads 2</h3><span class="year-pill">2014+</span></div>
+              <p class="app-tagline">Music and beat-making app with 1M+ installs.</p>
+              <p>Consumer audio product with beat pads, sound effects, loops, recording, sound packs, and migration from Unity3D to native iOS engineering.</p>
+              <div class="tag-row"><span class="tag">iOS</span><span class="tag">Audio</span><span class="tag">Unity3D</span><span class="tag">Core Audio</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/dj-mix-pads-2-make-a-beat/id997700450" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://store.steampowered.com/app/845420/DJ_Mix_Pads/" target="_blank" rel="noreferrer">Steam</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/pro-microphone.png" alt="Pro Microphone screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Pro Microphone</h3><span class="year-pill">2014+</span></div>
+              <p class="app-tagline">Voice recording studio with microphone effects.</p>
+              <p>Audio recording app with equalizer, effects, voice tuning, recording workflows, and AVFoundation-based sound processing.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">AVFoundation</span><span class="tag">Audio FX</span><span class="tag">Recording</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/pro-microphone-voice-record/id943892353" target="_blank" rel="noreferrer">App Store</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/volume-booster.png" alt="Volume Booster screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Volume Booster</h3><span class="year-pill">2020+</span></div>
+              <p class="app-tagline">Audio equalizer, amplifier, bass, and sound boost utility.</p>
+              <p>Popular iOS audio utility focused on equalizer controls, amplifier UX, bass enhancement, and simple playback integrations.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">AVFoundation</span><span class="tag">Equalizer</span><span class="tag">AudioEngine</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/volume-booster-audio-speaker/id970345740" target="_blank" rel="noreferrer">App Store</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/dj-mix-pads3.png" alt="DJ Groove Pad screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>DJ Groove Pad</h3><span class="year-pill">Audio</span></div>
+              <p class="app-tagline">Beat-pad experience with AI-oriented music creation positioning.</p>
+              <p>Music-making interface concepts and App Store assets focused on beat pads, remix workflows, and performance-oriented audio UX.</p>
+              <div class="tag-row"><span class="tag">Audio UX</span><span class="tag">Pads</span><span class="tag">Music</span><span class="tag">Mobile</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>Selected projects</h2>
+          <p>Production products across iOS, AI/NLP, fintech, enterprise platforms, language technology, audio, and real-time systems.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3>Tuvan in AI Translation Systems</h3>
+            <p>Added Tuvan language support to AI translation systems and platforms, including Google Translate and Yandex Translate, and independently built the AI Russian–Tuvan translator and language platform on Tyvan.ru serving 175,000+ annual users.</p>
+            <div class="tag-row">
+              <span class="tag">NLP</span><span class="tag">Python</span><span class="tag">iOS</span><span class="tag">Datasets</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Language Keyboards for Apple Ecosystem</h3>
+            <p>Keyboard layouts, input systems, and language resources for 10+ languages with insufficient digital support, including iOS/macOS ergonomics and platform-ready datasets.</p>
+            <div class="tag-row">
+              <span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">CLDR</span><span class="tag">Keyboards</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>CT Mobile for Salesforce</h3>
+            <p>Enterprise iOS platform work for 10+ global clients, including workflow features, computer-vision integrations, reusable components, and architecture modernization.</p>
+            <div class="tag-row">
+              <span class="tag">Swift</span><span class="tag">UIKit</span><span class="tag">Core ML</span><span class="tag">Enterprise</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Yurta App</h3>
+            <p>Mobile travel and service platform with banking, ticketing, QR, payment, and backend integrations, evolved from serverless Firebase to microservices architecture.</p>
+            <div class="tag-row">
+              <span class="tag">Flutter</span><span class="tag">Payments</span><span class="tag">Banking APIs</span><span class="tag">Architecture</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>DJ Mix Pads 2</h3>
+            <p>Music creation product with 1M+ installs across iOS and Android; included Unity3D-to-native Swift migration and Core Audio-related mobile engineering.</p>
+            <div class="tag-row">
+              <span class="tag">iOS</span><span class="tag">Audio</span><span class="tag">Unity3D</span><span class="tag">1M+ installs</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Real-Time Transport Apps</h3>
+            <p>Geospatial iOS clients with live GPS tracking, map overlays, WebSocket updates, and WebRTC streaming from city camera networks.</p>
+            <div class="tag-row">
+              <span class="tag">Mapbox</span><span class="tag">WebSocket</span><span class="tag">WebRTC</span><span class="tag">Real-time</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Core strengths</h2>
+          <p>I combine senior iOS engineering, platform architecture, AI/NLP systems, and product ownership.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>iOS platform engineering</h3>
+            <p>Swift, Objective-C, UIKit, SwiftUI, Combine, async/await, Core Data, Core ML, APNs, modular architecture, testing, and App Store delivery.</p>
+          </article>
+          <article class="card">
+            <h3>AI and language technology</h3>
+            <p>Machine translation, language datasets, NLP pipelines, corpus validation, model integration, keyboard data, and language infrastructure, including Tuvan support across Google, Yandex, and Tyvan.ru.</p>
+          </article>
+          <article class="card">
+            <h3>Fintech and secure flows</h3>
+            <p>Payment SDKs, banking APIs, transaction flows, Keychain, biometric authentication, secure integrations, and marketplace modules.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Credentials & continuous learning</h2>
+          <p>Hands-on progress across Google Cloud, Gemini, BigQuery, machine learning, AI-assisted development, and data systems.</p>
+        </div>
+
+        <article class="card credential-card">
+          <div>
+            <h3>Google Skills profile</h3>
+            <p>Public Google Skills profile with Diamond League progress and multiple completion badges across Cloud, AI, ML, NLP, Gemini for developers, Gemini for end-to-end SDLC, BigQuery, and data science workflows.</p>
+            <div class="tag-row">
+              <span class="tag">Google Cloud</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">AI for Developers</span>
+              <span class="tag">NLP</span>
+            </div>
+            <div class="link-row">
+              <a class="small-link" href="https://www.skills.google/public_profiles/a0b080cc-639a-4227-b27a-63aae45a708f" target="_blank" rel="noreferrer">View Google Skills profile</a>
+            </div>
+          </div>
+          <div class="badge-stack" aria-label="Google Skills highlights">
+            <span class="badge-pill">Diamond League</span>
+            <span class="badge-pill">17,746 points</span>
+            <span class="badge-pill">Gemini</span>
+            <span class="badge-pill">BigQuery ML</span>
+            <span class="badge-pill">Cloud AI</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-title">
+          <h2>Experience</h2>
+          <p>Senior engineering roles across independent product work, enterprise iOS platforms, fintech, real-time transport systems, and public digital infrastructure.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2023–Present</div>
+            <div>
+              <h3>Tyvan.ru / Independent & Open Source — Senior Software Engineer</h3>
+              <p>Built the AI Russian–Tuvan translator on Tyvan.ru, contributed to adding Tuvan language support to Google and Yandex translation systems, shipped 4 production mobile apps and 2 macOS apps, designed custom keyboard/input systems for 10+ languages, and contributed to ACL/WMT language technology publications.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2021–2023</div>
+            <div>
+              <h3>Customertimes — Senior iOS Engineer</h3>
+              <p>Led enterprise iOS architecture and delivery for CT Mobile, built reusable platform components, implemented CI/CD improvements, and delivered features for global clients including Bayer, L’Oréal, and Abbott.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2020–2021</div>
+            <div>
+              <h3>Lifestyle Platform — Mobile Engineer</h3>
+              <p>Developed marketplace and service modules for a fintech super-app, including product catalog, payment integrations, secure transaction flows, and modular client architecture.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2019–2020</div>
+            <div>
+              <h3>Megapolis IT — Mobile Engineer</h3>
+              <p>Built real-time transport and geospatial iOS clients with live GPS tracking, map overlays, WebRTC streaming, WebSocket updates, and production release pipelines.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2018–2019</div>
+            <div>
+              <h3>Smart Block Laboratory — iOS Engineer</h3>
+              <p>Developed fintech banking features, encrypted file sharing, multi-signature transaction flows, secure key management, and VIPER-based architecture.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2016–2018</div>
+            <div>
+              <h3>Government of the Republic of Tyva — Head of IT</h3>
+              <p>Led regional digital transformation initiatives, delivered 10+ government platforms, organized 20+ technology initiatives and events, and defined technical standards.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="date">2014–2016</div>
+            <div>
+              <h3>Academ Media — Lead iOS & Unity Engineer</h3>
+              <p>Led cross-platform iOS/macOS/Unity development, shipped DJ Mix Pads II with 1M+ installs, and designed a framework enabling 200+ Unity apps to ship watchOS versions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="container">
+        <div class="section-title">
+          <h2>Publications & community</h2>
+          <p>Research, open source, and language technology work connected to real products and public infrastructure.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>WMT 2025 / ACL</h3>
+            <p>Co-author of SMOL: Professionally Translated Parallel Data for 115 Under-represented Languages.</p>
+          </article>
+          <article class="card">
+            <h3>WMT 2024 / ACL</h3>
+            <p>Co-author of Enhancing Tuvan Language Resources through the FLORES Dataset.</p>
+          </article>
+          <article class="card">
+            <h3>Open source & standards</h3>
+            <p>Contributor to language technology, Wikipedia infrastructure, AOSP keyboard work, Unicode CLDR, and major translation platform resources, including Tuvan support in Google, Yandex, and Tyvan.ru.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <h2>Let’s build something meaningful.</h2>
+            <p>I’m open to senior iOS, AI/NLP, mobile architecture, platform systems, and product engineering opportunities where strong technical execution meets real-world impact.</p>
+          </div>
+          <a class="button" href="mailto:agisight@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Ali Kuzhuget. Built with GitHub Pages.</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

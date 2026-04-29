@@ -1,49 +1,53 @@
-# Ali Kuzhuget — GitHub Pages Portfolio
+# Ali Kuzhuget — Portfolio Website
 
-This archive contains a ready-to-publish static portfolio site.
+Static GitHub Pages portfolio for Ali Kuzhuget.
 
 ## Files
 
 ```text
-ali-portfolio-github-pages/
-  index.html
-  content/
-    lim-coffee.png
-    yurta.png
-    rf-keyboards.png
-    ct-mobile.png
-    dj-mix-pads.png
-    pro-microphone.png
-    volume-booster.png
-    dj-mix-pads3.png
+index.html
+content/
+  profile.jpeg
+  lim-coffee.png
+  yurta.png
+  rf-keyboards.png
+  ct-mobile.png
+  dj-mix-pads.png
+  pro-microphone.png
+  volume-booster.png
+  dj-mix-pads3.png
 ```
 
-## How to preview locally
+## Publish on GitHub Pages
 
-Open `index.html` in your browser.
-
-## How to publish on GitHub Pages
-
-### Option A — personal GitHub Pages site
+### Option 1: User site
 
 1. Create a repository named:
-   `alikzhuget.github.io`
-2. Upload `index.html` and the full `content/` folder to the repository root.
-3. Open:
-   `https://alikzhuget.github.io`
 
-### Option B — portfolio repository
+```text
+Agisight.github.io
+```
 
-1. Create a repository named, for example:
-   `portfolio`
-2. Upload `index.html` and the full `content/` folder to the repository root.
-3. Go to:
-   `Settings → Pages → Build and deployment → Deploy from a branch`
-4. Select:
-   `main` branch and `/root`
-5. Your site will be available at:
-   `https://alikzhuget.github.io/portfolio/`
+2. Upload `index.html`, `README.md`, and the `content/` folder to the repository root.
+3. The site should become available at:
 
-## Important
+```text
+https://Agisight.github.io
+```
 
-Do not rename the `content/` folder unless you also update image paths in `index.html`.
+### Option 2: Project site
+
+1. Create any repository, for example:
+
+```text
+portfolio
+```
+
+2. Upload the files to the repository root.
+3. Go to `Settings → Pages`.
+4. Select `Deploy from branch` → `main` → `/root`.
+5. The site will be available at:
+
+```text
+https://Agisight.github.io/portfolio/
+```

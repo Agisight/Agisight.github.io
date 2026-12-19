@@ -18,6 +18,7 @@ content/
   dj-mix-pads3.png
   nomad-play.png
   top5.jpg
+  talentmaster.jpg
 ```
 
 ## Image slots (optional files)
@@ -33,7 +34,7 @@ content/
 
 To see where the missing images will appear, open the page with `?slots` at the end of the address, for example `index.html?slots`.
 
-Three app cards (TalentMaster, StoryStudio, AudioEdit for Mac) use a text cover. The Nomad Play card uses its logo, `content/nomad-play.png`, and the Top5 card uses `content/top5.jpg`, built from the screenshots on the Top5 support page. A comment above each cover in `index.html` shows how to swap in a screenshot.
+Two app cards (StoryStudio, AudioEdit for Mac) use a text cover. The TalentMaster card uses `content/talentmaster.jpg`, built from a screenshot of the Mac app. The Nomad Play card uses its logo, `content/nomad-play.png`, and the Top5 card uses `content/top5.jpg`, built from the screenshots on the Top5 support page. A comment above each cover in `index.html` shows how to swap in a screenshot.
 
 ## Publish on GitHub Pages
 

@@ -491,6 +491,17 @@
       background: linear-gradient(135deg, var(--c1, #0f172a), var(--c2, #2563eb));
     }
 
+    .app-cover-art { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .app-media.app-cover-art img { width: 26%; height: auto; flex: none; object-fit: contain; }
+    .app-cover-art span { white-space: nowrap; }
+    .app-card:hover .app-media.app-cover-art img { transform: none; }
+
+    /* Accent highlights: Apple, Google, key technologies */
+    .hl-apple, .hl-google, .hl-tech { font-weight: 650; }
+    .hl-apple { color: #2563eb; }
+    .hl-google { color: #047857; }
+    .hl-tech { color: #7c3aed; }
+
     /* Image slots: hidden while the file is missing. Open index.html?slots to see them. */
     .slot-note { display: none; }
     .image-slot.is-empty { display: none; }
@@ -573,7 +584,7 @@
         <div class="eyebrow"><span class="dot"></span> Senior iOS Engineer · AI/NLP · Product & Platform Systems</div>
         <h1>Engineering iOS products, AI tools, and language technology systems.</h1>
         <p class="lead">
-          I’m Ali Kuzhuget, a Senior Software Engineer with 12+ years of experience building production iOS, cross-platform, fintech, real-time, and AI-enabled products. I lead features from architecture and API contracts to implementation, release, and production stability. In 2026, keyboards I designed with language communities shipped in iOS 27 and Android 17.
+          I’m Ali Kuzhuget, a Senior Software Engineer with 12+ years of experience building production iOS, cross-platform, fintech, real-time, and AI-enabled products. I lead features from architecture and API contracts to implementation, release, and production stability. In 2026, keyboards I designed with language communities shipped in <span class="hl-apple">iOS 27</span> and <span class="hl-google">Android 17</span>.
         </p>
         <div class="actions">
           <a class="button primary" href="#projects">View projects</a>
@@ -589,11 +600,11 @@
         <p>Swift · UIKit · SwiftUI · Core ML · Flutter · Python · NLP · Fintech · CI/CD</p>
         <div class="quick-list">
           <div class="quick-item">12+ years building production mobile and platform systems</div>
-          <div class="quick-item">Tuvan and Sakha keyboards ship in iOS 27; the Russian keyboard in iOS 27.2 supports 50+ languages of the Russian Federation</div>
+          <div class="quick-item">Tuvan and Sakha keyboards ship in <span class="hl-apple">iOS 27</span>; the Russian keyboard in <span class="hl-apple">iOS 27.2</span> supports 50+ languages of the Russian Federation</div>
           <div class="quick-item">Enterprise clients include Bayer, L’Oréal, and Abbott</div>
-          <div class="quick-item">Added Tuvan to AI translation systems including Google, Yandex, and Tyvan.ru</div>
+          <div class="quick-item">Added Tuvan to AI translation systems including <span class="hl-google">Google</span>, Yandex, and Tyvan.ru</div>
           <div class="quick-item">CI/CD and platform improvements increased delivery efficiency by 50%+</div>
-          <div class="quick-item">Google Skills Diamond League profile with Cloud, AI, ML, NLP, BigQuery, and Gemini badges</div>
+          <div class="quick-item"><span class="hl-google">Google</span> Skills Diamond League profile with Cloud, AI, ML, NLP, BigQuery, and <span class="hl-google">Gemini</span> badges</div>
         </div>
       </aside>
     </div>
@@ -608,11 +619,11 @@
         <article class="card feature-card">
           <div>
             <h3>From third-party keyboard apps to native support</h3>
-            <p>For years, speakers of many underrepresented languages could type on iPhone and Mac only through third-party keyboards. I submitted 22 keyboard layouts to Apple and worked with language communities on letter frequencies and final layouts. I’m grateful to the Apple engineers who built this into the system.</p>
+            <p>For years, speakers of many underrepresented languages could type on iPhone and Mac only through third-party keyboards. I submitted 22 keyboard layouts to <span class="hl-apple">Apple</span> and worked with language communities on letter frequencies and final layouts. I’m grateful to the <span class="hl-apple">Apple</span> engineers who built this into the system.</p>
             <ul class="feature-list">
-              <li><strong>iOS 27 · September 2026.</strong> Tuvan and Sakha keyboards ship as built-in system keyboards. The Sakha layout was developed together with contributors from the Sakha community.</li>
-              <li><strong>iOS 27.2 · October 2026.</strong> The Russian keyboard supports 50+ languages of the Russian Federation through long-press letters: a design I proposed to Apple in summer 2025, built on my open rf-keyboard-corpora data.</li>
-              <li><strong>Android 17.</strong> My Tuvan (tyv) layout was merged into AOSP LatinIME and shipped in Android 17.</li>
+              <li><strong><span class="hl-apple">iOS 27</span> · September 2026.</strong> Tuvan and Sakha keyboards ship as built-in system keyboards. The Sakha layout was developed together with contributors from the Sakha community.</li>
+              <li><strong><span class="hl-apple">iOS 27.2</span> · October 2026.</strong> The Russian keyboard supports 50+ languages of the Russian Federation through long-press letters: a design I proposed to <span class="hl-apple">Apple</span> in summer 2025, built on my open rf-keyboard-corpora data.</li>
+              <li><strong><span class="hl-google">Android 17</span>.</strong> My Tuvan (tyv) layout was merged into <span class="hl-google">AOSP LatinIME</span> and shipped in <span class="hl-google">Android 17</span>.</li>
             </ul>
             <div class="tag-row"><span class="tag">iOS 27</span><span class="tag">macOS</span><span class="tag">Android 17</span><span class="tag">AOSP</span><span class="tag">Open data</span></div>
             <div class="link-row"><a class="small-link" href="https://github.com/Agisight/rf-keyboard-corpora" target="_blank" rel="noreferrer">rf-keyboard-corpora</a><a class="small-link" href="https://github.com/Agisight/ios-system-keyboard" target="_blank" rel="noreferrer">ios-system-keyboard</a></div>
@@ -641,7 +652,7 @@
           </div>
           <div>
             <h3>Contribution to Google Translate and Gemini</h3>
-            <p>Contributed to Google Translate and Gemini: Tuvan data (TyvaData), the Russian translation of the SMOL dataset, data verification, and onboarding other language communities of Eurasia so their languages could be added too.</p>
+            <p>Contributed to <span class="hl-google">Google Translate</span> and <span class="hl-google">Gemini</span>: Tuvan data (TyvaData), the Russian translation of the SMOL dataset, data verification, and onboarding other language communities of Eurasia so their languages could be added too.</p>
             <p class="fine-print">An independent contribution. Google Translate and Gemini are trademarks of Google LLC.</p>
             <div class="link-row"><a class="small-link" href="https://github.com/Agisight/TyvaData" target="_blank" rel="noreferrer">TyvaData</a><a class="small-link" href="https://aclanthology.org/2025.wmt-1.85/" target="_blank" rel="noreferrer">SMOL paper</a></div>
           </div>
@@ -662,22 +673,20 @@
             <div class="app-body">
               <div class="app-meta"><h3>RF Keyboards</h3><span class="year-pill">2023–2026</span></div>
               <p class="app-tagline">Cyrillic keyboards for 50+ languages, now part of iOS itself.</p>
-              <p>Started as a keyboard app with layouts, language datasets, and long-press prioritization. In iOS 27.2 the same approach ships on the system Russian keyboard for 50+ languages of the Russian Federation, and the Tuvan and Sakha keyboards are built into iOS 27.</p>
+              <p>Started as a keyboard app with layouts, language datasets, and long-press prioritization. In <span class="hl-apple">iOS 27.2</span> the same approach ships on the system Russian keyboard for 50+ languages of the Russian Federation, and the Tuvan and Sakha keyboards are built into <span class="hl-apple">iOS 27</span>.</p>
               <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">CLDR</span><span class="tag">Keyboards</span></div>
               <div class="link-row"><a class="small-link" href="https://testflight.apple.com/join/BS6VkPu2" target="_blank" rel="noreferrer">TestFlight</a><a class="small-link" href="https://github.com/Agisight/rf-keyboard-corpora" target="_blank" rel="noreferrer">Data on GitHub</a></div>
             </div>
           </article>
 
           <article class="card app-card">
-            <!-- To show a screenshot here instead of the cover, replace the div below with:
-                 <div class="app-media"><img src="content/nomad-play.png" alt="Nomad Play screenshots" /></div> -->
-            <div class="app-media app-cover" style="--c1:#7c2d12;--c2:#f59e0b;">Nomad Play</div>
+            <div class="app-media app-cover app-cover-art" style="--c1:#050d2e;--c2:#1746c9;"><img src="content/nomad-play.png" alt="Nomad Play logo" /><span>Nomad Play</span></div>
             <div class="app-body">
               <div class="app-meta"><h3>Nomad Play</h3><span class="year-pill">iOS · Android</span></div>
               <p class="app-tagline">Music streaming for the music of nomadic peoples and cultures of Eurasia.</p>
-              <p>Built end to end as two native apps plus a backend: I built the Android app and the backend, and co-built the iOS app. The catalog brings together traditional works and modern releases.</p>
+              <p>Available on iOS and Android. Built end to end as two native apps plus a backend: I built the Android app and the backend, and co-built the iOS app. The catalog brings together traditional works and modern releases.</p>
               <div class="tag-row"><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Backend</span><span class="tag">Streaming</span></div>
-              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/nomad-play/id6799837862" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=ru.nomad.play" target="_blank" rel="noreferrer">Google Play</a><a class="small-link" href="https://nomadplay.ru" target="_blank" rel="noreferrer">Website</a></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/ru/app/nomad-play/id6799837862" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=ru.nomad.play" target="_blank" rel="noreferrer">Google Play</a><a class="small-link" href="https://nomadplay.ru" target="_blank" rel="noreferrer">Website</a></div>
             </div>
           </article>
 
@@ -714,7 +723,7 @@
             <div class="app-body">
               <div class="app-meta"><h3>StoryStudio</h3><span class="year-pill">macOS</span></div>
               <p class="app-tagline">Turns a folder of images and text into a video story.</p>
-              <p>Native macOS app with on-device generative models: scene images with Stable Diffusion on Core ML, animation through MLX video models, Vision-driven camera moves, subtitles, and 16:9 and 9:16 export.</p>
+              <p>Native macOS app with on-device generative models: scene images with <span class="hl-tech">Stable Diffusion</span> on <span class="hl-tech">Core ML</span>, animation through <span class="hl-tech">MLX</span> video models, Vision-driven camera moves, subtitles, and 16:9 and 9:16 export.</p>
               <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Core ML</span><span class="tag">MLX</span></div>
             </div>
           </article>
@@ -821,7 +830,7 @@
         <div class="grid">
           <article class="card">
             <h3>Tuvan in AI Translation Systems</h3>
-            <p>Added Tuvan language support to AI translation systems and platforms, including Google Translate and Yandex Translate, and independently built the AI Russian–Tuvan translator and language platform on Tyvan.ru serving 175,000+ annual users.</p>
+            <p>Added Tuvan language support to AI translation systems and platforms, including <span class="hl-google">Google Translate</span> and Yandex Translate, and independently built the AI Russian–Tuvan translator and language platform on Tyvan.ru serving 175,000+ annual users.</p>
             <div class="tag-row">
               <span class="tag">NLP</span><span class="tag">Python</span><span class="tag">iOS</span><span class="tag">Datasets</span>
             </div>
@@ -829,7 +838,7 @@
 
           <article class="card">
             <h3>System Keyboards in iOS 27 and Android 17</h3>
-            <p>Keyboard layouts, long-press mappings, and language data for underrepresented languages: Tuvan and Sakha keyboards in iOS 27, 50+ languages of the Russian Federation on the Russian keyboard in iOS 27.2, and a Tuvan layout in AOSP that shipped in Android 17.</p>
+            <p>Keyboard layouts, long-press mappings, and language data for underrepresented languages: Tuvan and Sakha keyboards in <span class="hl-apple">iOS 27</span>, 50+ languages of the Russian Federation on the Russian keyboard in <span class="hl-apple">iOS 27.2</span>, and a Tuvan layout in <span class="hl-google">AOSP</span> that shipped in <span class="hl-google">Android 17</span>.</p>
             <div class="tag-row">
               <span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">Android</span><span class="tag">Keyboards</span>
             </div>
@@ -837,7 +846,7 @@
 
           <article class="card">
             <h3>On-Device AI Translation</h3>
-            <p>Fine-tuned Gemma 4 into a Russian–Tuvan translator deployed on a server, and built a quantized model that runs offline on an iPhone XR. Models and code are open on Hugging Face and GitHub.</p>
+            <p>Fine-tuned <span class="hl-tech">Gemma 4</span> into a Russian–Tuvan translator deployed on a server, and built a quantized model that runs offline on an iPhone XR. Models and code are open on Hugging Face and GitHub.</p>
             <div class="tag-row">
               <span class="tag">Gemma 4</span><span class="tag">LoRA</span><span class="tag">MLX</span><span class="tag">On-device</span>
             </div>
@@ -847,7 +856,7 @@
           <article class="card">
             <h3>rf-keyboard-corpora</h3>
             <!-- TODO (Ali): add the IEEE DataPort link to the link row below when you have it at hand. -->
-            <p>Open corpora, character frequencies, and long-press mappings for 53 Cyrillic-script languages of the Russian Federation: the data behind the long-press letters on the Russian keyboard in iOS 27.2. Also published on IEEE DataPort.</p>
+            <p>Open corpora, character frequencies, and long-press mappings for 53 Cyrillic-script languages of the Russian Federation: the data behind the long-press letters on the Russian keyboard in <span class="hl-apple">iOS 27.2</span>. Also published on IEEE DataPort.</p>
             <div class="tag-row">
               <span class="tag">Dataset</span><span class="tag">Python</span><span class="tag">Open data</span><span class="tag">IEEE DataPort</span>
             </div>
@@ -911,7 +920,7 @@
           </article>
           <article class="card">
             <h3>AI and language technology</h3>
-            <p>Machine translation, language datasets, NLP pipelines, corpus validation, model fine-tuning and on-device deployment, keyboard data, and language infrastructure, including Tuvan support across Google, Yandex, and Tyvan.ru.</p>
+            <p>Machine translation, language datasets, NLP pipelines, corpus validation, model fine-tuning and on-device deployment, keyboard data, and language infrastructure, including Tuvan support across <span class="hl-google">Google</span>, Yandex, and Tyvan.ru.</p>
           </article>
           <article class="card">
             <h3>Fintech and secure flows</h3>
@@ -925,13 +934,13 @@
       <div class="container">
         <div class="section-title">
           <h2>Credentials & continuous learning</h2>
-          <p>Professional memberships, program committee service, and hands-on progress across Google Cloud, Gemini, BigQuery, machine learning, AI-assisted development, and data systems.</p>
+          <p>Professional memberships, program committee service, and hands-on progress across <span class="hl-google">Google</span> Cloud, <span class="hl-google">Gemini</span>, BigQuery, machine learning, AI-assisted development, and data systems.</p>
         </div>
 
         <article class="card credential-card">
           <div>
             <h3>Google Skills profile</h3>
-            <p>Public Google Skills profile with Diamond League progress and multiple completion badges across Cloud, AI, ML, NLP, Gemini for developers, Gemini for end-to-end SDLC, BigQuery, and data science workflows.</p>
+            <p>Public <span class="hl-google">Google</span> Skills profile with Diamond League progress and multiple completion badges across Cloud, AI, ML, NLP, <span class="hl-google">Gemini</span> for developers, <span class="hl-google">Gemini</span> for end-to-end SDLC, BigQuery, and data science workflows.</p>
             <div class="tag-row">
               <span class="tag">Google Cloud</span>
               <span class="tag">Gemini</span>
@@ -983,7 +992,7 @@
             <div class="date">2023–Present</div>
             <div>
               <h3>Tyvan.ru / Independent & Open Source — Senior Software Engineer</h3>
-              <p>Built the AI Russian–Tuvan translator on Tyvan.ru, contributed to adding Tuvan language support to Google and Yandex translation systems, designed keyboards that shipped in iOS 27, iOS 27.2, and Android 17, built and shipped mobile and macOS apps including Nomad Play, Top5, TalentMaster, and StoryStudio, and contributed to ACL/WMT language technology publications.</p>
+              <p>Built the AI Russian–Tuvan translator on Tyvan.ru, contributed to adding Tuvan language support to <span class="hl-google">Google</span> and Yandex translation systems, designed keyboards that shipped in <span class="hl-apple">iOS 27</span>, <span class="hl-apple">iOS 27.2</span>, and <span class="hl-google">Android 17</span>, built and shipped mobile and macOS apps including Nomad Play, Top5, TalentMaster, and StoryStudio, and contributed to ACL/WMT language technology publications.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -1051,7 +1060,7 @@
           </article>
           <article class="card">
             <h3>Open source & standards</h3>
-            <p>Contributor to language technology, Wikipedia infrastructure, AOSP LatinIME (Tuvan layout, shipped in Android 17), Unicode CLDR, and major translation platform resources, including Tuvan support in Google, Yandex, and Tyvan.ru.</p>
+            <p>Contributor to language technology, Wikipedia infrastructure, <span class="hl-google">AOSP LatinIME</span> (Tuvan layout, shipped in <span class="hl-google">Android 17</span>), <span class="hl-tech">Unicode CLDR</span>, and major translation platform resources, including Tuvan support in <span class="hl-google">Google</span>, Yandex, and Tyvan.ru.</p>
             <div class="link-row"><a class="small-link" href="https://github.com/Agisight" target="_blank" rel="noreferrer">GitHub</a><a class="small-link" href="https://huggingface.co/Agisight/" target="_blank" rel="noreferrer">Hugging Face</a></div>
           </article>
         </div>
@@ -1067,7 +1076,7 @@
         <div class="grid">
           <article class="card">
             <h3>UNESCO CLDAI · November 2026</h3>
-            <p>Presented my keyboard work for languages of the Russian Federation, including the Tuvan and Sakha keyboards in iOS 27, at the monthly meeting of the UNESCO Coalition for Linguistic Diversity in AI on November 25, 2026.</p>
+            <p>Presented my keyboard work for languages of the Russian Federation, including the Tuvan and Sakha keyboards in <span class="hl-apple">iOS 27</span>, at the monthly meeting of the UNESCO Coalition for Linguistic Diversity in AI on November 25, 2026.</p>
           </article>
           <article class="card">
             <h3>Strategic sessions on IT and languages</h3>

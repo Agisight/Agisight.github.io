@@ -466,6 +466,7 @@
     }
 
     .contrib-card.no-media { grid-template-columns: 1fr; }
+    .contrib-card.no-media .logo-row { display: none; }
 
     .logo-row { display: flex; gap: 16px; align-items: center; }
 
@@ -495,6 +496,7 @@
     .image-slot.is-empty { display: none; }
     .show-slots .feature-card.no-media { grid-template-columns: 1.2fr 0.8fr; }
     .show-slots .contrib-card.no-media { grid-template-columns: auto 1fr; }
+    .show-slots .contrib-card.no-media .logo-row { display: flex; }
     .show-slots .image-slot.is-empty {
       display: grid;
       place-items: center;

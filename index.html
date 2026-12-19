@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ali Kuzhuget — iOS & AI Engineer</title>
-  <meta name="description" content="Portfolio of Ali Kuzhuget — iOS Software Engineer, AI/NLP engineer, and language technology builder." />
+  <meta name="description" content="Portfolio of Ali Kuzhuget — Senior iOS engineer and language technology builder. System keyboards in iOS 27 and Android 17, AI translation, and shipped mobile apps." />
   <style>
     :root {
       --bg: #f7f8fb;
@@ -411,6 +411,110 @@
       white-space: nowrap;
     }
 
+    /* --- December 2026 additions --- */
+    .brand, .nav-links a { white-space: nowrap; }
+    .nav-links { gap: 18px; }
+
+    .feature-card {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff, #eef5ff);
+    }
+
+    .feature-card.no-media { grid-template-columns: 1fr; }
+
+    .feature-list {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .feature-list strong { color: var(--text); }
+
+    .shot {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 300px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #eef2f7;
+      box-shadow: var(--shadow);
+    }
+
+    .shot img { width: 100%; height: auto; display: block; }
+
+    .contrib-card {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .contrib-card.no-media { grid-template-columns: 1fr; }
+
+    .logo-row { display: flex; gap: 16px; align-items: center; }
+
+    .logo-slot { display: inline-flex; align-items: center; justify-content: center; }
+
+    .logo-slot img { height: 48px; width: auto; display: block; }
+
+    .fine-print { margin-top: 10px !important; font-size: 13px !important; }
+
+    .card-grid-gap { margin-top: 18px; }
+
+    .app-cover {
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: #ffffff;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      background: linear-gradient(135deg, var(--c1, #0f172a), var(--c2, #2563eb));
+    }
+
+    /* Image slots: hidden while the file is missing. Open index.html?slots to see them. */
+    .slot-note { display: none; }
+    .image-slot.is-empty { display: none; }
+    .show-slots .feature-card.no-media { grid-template-columns: 1.2fr 0.8fr; }
+    .show-slots .contrib-card.no-media { grid-template-columns: auto 1fr; }
+    .show-slots .image-slot.is-empty {
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      border: 2px dashed #9aa5b8;
+      border-radius: 18px;
+      background: #f8fafc;
+      box-shadow: none;
+    }
+    .show-slots .shot.is-empty { min-height: 420px; }
+    .show-slots .logo-slot.is-empty { min-width: 150px; min-height: 64px; }
+    .show-slots .image-slot.is-empty img { display: none; }
+    .show-slots .image-slot.is-empty .slot-note {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 650;
+      text-align: center;
+    }
+
     footer {
       padding: 34px 0 50px;
       color: var(--muted);
@@ -418,7 +522,8 @@
     }
 
     @media (max-width: 860px) {
-      .hero, .contact, .credential-card { grid-template-columns: 1fr; }
+      .hero, .contact, .credential-card, .feature-card, .contrib-card,
+      .show-slots .feature-card.no-media, .show-slots .contrib-card.no-media { grid-template-columns: 1fr; }
       .grid, .app-grid { grid-template-columns: 1fr; }
       .badge-stack { justify-content: flex-start; }
       .timeline-item { grid-template-columns: 1fr; }
@@ -427,6 +532,18 @@
       .nav-links { display: none; }
     }
   </style>
+  <script>
+    // Image slots: if a file is not uploaded yet, hide its slot so the page still looks finished.
+    // Open the page as index.html?slots to see where each missing image goes.
+    if (location.search.indexOf('slots') !== -1) document.documentElement.classList.add('show-slots');
+    function slotMissing(img) {
+      var slot = img.closest('.image-slot');
+      if (!slot) return;
+      slot.classList.add('is-empty');
+      var card = slot.closest('.feature-card, .contrib-card');
+      if (card && !card.querySelector('.image-slot:not(.is-empty)')) card.classList.add('no-media');
+    }
+  </script>
 </head>
 <body>
   <header>
@@ -434,11 +551,14 @@
       <nav>
         <a href="#top" class="brand">Ali Kuzhuget</a>
         <div class="nav-links">
+          <a href="#language-tech">Languages</a>
           <a href="#apps">Apps</a>
           <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
+          <a href="#impact">Strengths</a>
           <a href="#credentials">Credentials</a>
-          <a href="#impact">Impact</a>
+          <a href="#experience">Experience</a>
+          <a href="#publications">Publications</a>
+          <a href="#talks">Talks</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -451,7 +571,7 @@
         <div class="eyebrow"><span class="dot"></span> Senior iOS Engineer · AI/NLP · Product & Platform Systems</div>
         <h1>Engineering iOS products, AI tools, and language technology systems.</h1>
         <p class="lead">
-          I’m Ali Kuzhuget, a Senior Software Engineer with 10+ years of experience building production iOS, cross-platform, fintech, real-time, and AI-enabled products. I lead features from architecture and API contracts to implementation, release, and production stability.
+          I’m Ali Kuzhuget, a Senior Software Engineer with 12+ years of experience building production iOS, cross-platform, fintech, real-time, and AI-enabled products. I lead features from architecture and API contracts to implementation, release, and production stability. In 2026, keyboards I designed with language communities shipped in iOS 27 and Android 17.
         </p>
         <div class="actions">
           <a class="button primary" href="#projects">View projects</a>
@@ -466,7 +586,8 @@
         <h2>Senior iOS / Software Engineer</h2>
         <p>Swift · UIKit · SwiftUI · Core ML · Flutter · Python · NLP · Fintech · CI/CD</p>
         <div class="quick-list">
-          <div class="quick-item">10+ years building production mobile and platform systems</div>
+          <div class="quick-item">12+ years building production mobile and platform systems</div>
+          <div class="quick-item">Tuvan and Sakha keyboards ship in iOS 27; the Russian keyboard in iOS 27.2 supports 50+ languages of the Russian Federation</div>
           <div class="quick-item">Enterprise clients include Bayer, L’Oréal, and Abbott</div>
           <div class="quick-item">Added Tuvan to AI translation systems including Google, Yandex, and Tyvan.ru</div>
           <div class="quick-item">CI/CD and platform improvements increased delivery efficiency by 50%+</div>
@@ -475,22 +596,135 @@
       </aside>
     </div>
 
+    <section id="language-tech">
+      <div class="container">
+        <div class="section-title">
+          <h2>Keyboards in iOS 27 and Android 17</h2>
+          <p>In 2026, keyboard layouts and language data I prepared together with native speakers became part of the operating systems themselves.</p>
+        </div>
+
+        <article class="card feature-card">
+          <div>
+            <h3>From third-party keyboard apps to native support</h3>
+            <p>For years, speakers of many underrepresented languages could type on iPhone and Mac only through third-party keyboards. I submitted 22 keyboard layouts to Apple and worked with language communities on letter frequencies and final layouts. I’m grateful to the Apple engineers who built this into the system.</p>
+            <ul class="feature-list">
+              <li><strong>iOS 27 · September 2026.</strong> Tuvan and Sakha keyboards ship as built-in system keyboards. The Sakha layout was developed together with contributors from the Sakha community.</li>
+              <li><strong>iOS 27.2 · October 2026.</strong> The Russian keyboard supports 50+ languages of the Russian Federation through long-press letters: a design I proposed to Apple in summer 2025, built on my open rf-keyboard-corpora data.</li>
+              <li><strong>Android 17.</strong> My Tuvan (tyv) layout was merged into AOSP LatinIME and shipped in Android 17.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">iOS 27</span><span class="tag">macOS</span><span class="tag">Android 17</span><span class="tag">AOSP</span><span class="tag">Open data</span></div>
+            <div class="link-row"><a class="small-link" href="https://github.com/Agisight/rf-keyboard-corpora" target="_blank" rel="noreferrer">rf-keyboard-corpora</a><a class="small-link" href="https://github.com/Agisight/ios-system-keyboard" target="_blank" rel="noreferrer">ios-system-keyboard</a></div>
+          </div>
+
+          <!-- IMAGE SLOT 1 of 3: your own iPhone screenshot of the iOS 27 keyboard.
+               Save it as content/ios27-keyboard.png (portrait, about 1170 px wide). Until the file exists, this block stays hidden. -->
+          <figure class="shot image-slot">
+            <img src="content/ios27-keyboard.png" alt="iPhone screenshot: the Tuvan keyboard in iOS 27 and long-press letters on the Russian keyboard" onerror="slotMissing(this)" />
+            <span class="slot-note">Image slot<br />content/ios27-keyboard.png<br />your iPhone screenshot of the iOS 27 keyboard</span>
+          </figure>
+        </article>
+
+        <article class="card contrib-card">
+          <!-- IMAGE SLOTS 2 and 3 of 3: official logo files from Google's brand resources.
+               Save them as content/google-translate.svg and content/gemini.svg. Until the files exist, these blocks stay hidden. -->
+          <div class="logo-row">
+            <span class="logo-slot image-slot">
+              <img src="content/google-translate.svg" alt="Google Translate logo" onerror="slotMissing(this)" />
+              <span class="slot-note">Logo slot<br />content/google-translate.svg</span>
+            </span>
+            <span class="logo-slot image-slot">
+              <img src="content/gemini.svg" alt="Gemini logo" onerror="slotMissing(this)" />
+              <span class="slot-note">Logo slot<br />content/gemini.svg</span>
+            </span>
+          </div>
+          <div>
+            <h3>Contribution to Google Translate and Gemini</h3>
+            <p>Contributed to Google Translate and Gemini: Tuvan data (TyvaData), the Russian translation of the SMOL dataset, data verification, and onboarding other language communities of Eurasia so their languages could be added too.</p>
+            <p class="fine-print">An independent contribution. Google Translate and Gemini are trademarks of Google LLC.</p>
+            <div class="link-row"><a class="small-link" href="https://github.com/Agisight/TyvaData" target="_blank" rel="noreferrer">TyvaData</a><a class="small-link" href="https://aclanthology.org/2025.wmt-1.85/" target="_blank" rel="noreferrer">SMOL paper</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="apps">
       <div class="container">
         <div class="section-title">
           <h2>Mobile apps portfolio</h2>
-          <p>Selected shipped apps and product systems across audio, music, fintech, CRM, maps, booking, coffee ordering, and language keyboards.</p>
+          <p>Selected shipped apps and product systems across language keyboards, music streaming, video, AI tools, audio, fintech, CRM, maps, booking, and coffee ordering.</p>
         </div>
 
         <div class="app-grid">
           <article class="card app-card">
-            <div class="app-media"><img src="content/lim-coffee.png" alt="LIM Coffee app screenshots" /></div>
+            <div class="app-media"><img src="content/rf-keyboards.png" alt="RF Keyboards screenshots" /></div>
             <div class="app-body">
-              <div class="app-meta"><h3>LIM Coffee</h3><span class="year-pill">2022</span></div>
+              <div class="app-meta"><h3>RF Keyboards</h3><span class="year-pill">2023–2026</span></div>
+              <p class="app-tagline">Cyrillic keyboards for 50+ languages, now part of iOS itself.</p>
+              <p>Started as a keyboard app with layouts, language datasets, and long-press prioritization. In iOS 27.2 the same approach ships on the system Russian keyboard for 50+ languages of the Russian Federation, and the Tuvan and Sakha keyboards are built into iOS 27.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">CLDR</span><span class="tag">Keyboards</span></div>
+              <div class="link-row"><a class="small-link" href="https://testflight.apple.com/join/BS6VkPu2" target="_blank" rel="noreferrer">TestFlight</a><a class="small-link" href="https://github.com/Agisight/rf-keyboard-corpora" target="_blank" rel="noreferrer">Data on GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <!-- To show a screenshot here instead of the cover, replace the div below with:
+                 <div class="app-media"><img src="content/nomad-play.png" alt="Nomad Play screenshots" /></div> -->
+            <div class="app-media app-cover" style="--c1:#7c2d12;--c2:#f59e0b;">Nomad Play</div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Nomad Play</h3><span class="year-pill">iOS · Android</span></div>
+              <p class="app-tagline">Music streaming for the music of nomadic peoples and cultures of Eurasia.</p>
+              <p>Built end to end as two native apps plus a backend: I built the Android app and the backend, and co-built the iOS app. The catalog brings together traditional works and modern releases.</p>
+              <div class="tag-row"><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Backend</span><span class="tag">Streaming</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/nomad-play/id6799837862" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=ru.nomad.play" target="_blank" rel="noreferrer">Google Play</a><a class="small-link" href="https://nomadplay.ru" target="_blank" rel="noreferrer">Website</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <!-- To show a screenshot here instead of the cover, replace the div below with:
+                 <div class="app-media"><img src="content/top5.png" alt="Top5 screenshots" /></div> -->
+            <div class="app-media app-cover" style="--c1:#4c1d95;--c2:#ec4899;">Top5</div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Top5 – Ranking Video Maker</h3><span class="year-pill">iPhone · iPad</span></div>
+              <p class="app-tagline">Turn clips into a Top-5 ranking video in minutes.</p>
+              <p>Add clips, titles, icons, and colors, then export a vertical 9:16 video. Works offline, needs no account, and processes everything on the device.</p>
+              <div class="tag-row"><span class="tag">iOS</span><span class="tag">Video</span><span class="tag">On-device</span><span class="tag">Creator tools</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/top5-ranking-video-maker/id6782754575" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://agisight.github.io/top5-support/" target="_blank" rel="noreferrer">Support page</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <!-- To show a screenshot here instead of the cover, replace the div below with:
+                 <div class="app-media"><img src="content/talentmaster.png" alt="TalentMaster screenshots" /></div> -->
+            <div class="app-media app-cover" style="--c1:#0f172a;--c2:#2563eb;">TalentMaster</div>
+            <div class="app-body">
+              <div class="app-meta"><h3>TalentMaster</h3><span class="year-pill">iPad · macOS</span></div>
+              <p class="app-tagline">A living proof system for modern talent.</p>
+              <p>Local-first app that turns evidence of your work into talent tracks with AI, and shows strengths, gaps, and next steps for career, education, and grants. First place at AITEX Summit Spring 2026, judged by 40+ international judges.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">AI agents</span><span class="tag">Local-first</span></div>
+              <div class="link-row"><a class="small-link" href="https://agisight.github.io/talent-master/" target="_blank" rel="noreferrer">Project page</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <!-- To show a screenshot here instead of the cover, replace the div below with:
+                 <div class="app-media"><img src="content/storystudio.png" alt="StoryStudio screenshots" /></div> -->
+            <div class="app-media app-cover" style="--c1:#064e3b;--c2:#14b8a6;">StoryStudio</div>
+            <div class="app-body">
+              <div class="app-meta"><h3>StoryStudio</h3><span class="year-pill">macOS</span></div>
+              <p class="app-tagline">Turns a folder of images and text into a video story.</p>
+              <p>Native macOS app with on-device generative models: scene images with Stable Diffusion on Core ML, animation through MLX video models, Vision-driven camera moves, subtitles, and 16:9 and 9:16 export.</p>
+              <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Core ML</span><span class="tag">MLX</span></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
+            <div class="app-media"><img src="content/lim-coffee.png" alt="Heylim Coffee app screenshots" /></div>
+            <div class="app-body">
+              <div class="app-meta"><h3>Heylim Coffee</h3><span class="year-pill">2022</span></div>
               <p class="app-tagline">Order-ahead coffee with promos, map discovery, and QR pickup.</p>
               <p>Cross-platform Flutter product with secure checkout, 3DS flows, QR validation, real-time capacity, deep links, and Firebase-backed analytics.</p>
               <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Firebase</span><span class="tag">Payments</span></div>
-              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/lim-coffee/id6743636718" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=com.lim.coffee" target="_blank" rel="noreferrer">Google Play</a></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/heylim-coffee/id6743636718" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=com.lim.coffee" target="_blank" rel="noreferrer">Google Play</a></div>
             </div>
           </article>
 
@@ -502,17 +736,6 @@
               <p>Mobile service platform with yurt and hotel bookings, encrypted QR check-in, offline tickets, multi-currency support, and banking integrations.</p>
               <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Tinkoff</span><span class="tag">QR</span><span class="tag">Architecture</span></div>
               <div class="link-row"><a class="small-link" href="https://apps.apple.com/ru/app/yurta-app/id1635045833" target="_blank" rel="noreferrer">App Store</a><a class="small-link" href="https://play.google.com/store/apps/details?id=site.yurta.app.yurta_app" target="_blank" rel="noreferrer">Google Play</a></div>
-            </div>
-          </article>
-
-          <article class="card app-card">
-            <div class="app-media"><img src="content/rf-keyboards.png" alt="RF Keyboards screenshots" /></div>
-            <div class="app-body">
-              <div class="app-meta"><h3>RF Keyboards</h3><span class="year-pill">2023–2026</span></div>
-              <p class="app-tagline">System-style Cyrillic keyboards for 50+ languages.</p>
-              <p>Keyboard layouts, language datasets, long-press prioritization, CLDR-oriented specifications, and iOS/macOS/Android input research.</p>
-              <div class="tag-row"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">CLDR</span><span class="tag">Keyboards</span></div>
-              <div class="link-row"><a class="small-link" href="https://testflight.apple.com/join/BS6VkPu2" target="_blank" rel="noreferrer">TestFlight</a></div>
             </div>
           </article>
 
@@ -561,6 +784,19 @@
           </article>
 
           <article class="card app-card">
+            <!-- To show a screenshot here instead of the cover, replace the div below with:
+                 <div class="app-media"><img src="content/audioedit.png" alt="AudioEdit screenshots" /></div> -->
+            <div class="app-media app-cover" style="--c1:#1e1b4b;--c2:#6366f1;">AudioEdit</div>
+            <div class="app-body">
+              <div class="app-meta"><h3>AudioEdit for Mac</h3><span class="year-pill">macOS</span></div>
+              <p class="app-tagline">Audio editor and converter: cut, merge, and trim.</p>
+              <p>Mac app for merging, splitting, and editing audio files. I built the original app; it is now published on the Mac App Store by another developer.</p>
+              <div class="tag-row"><span class="tag">macOS</span><span class="tag">Audio</span><span class="tag">Editing</span><span class="tag">Converter</span></div>
+              <div class="link-row"><a class="small-link" href="https://apps.apple.com/us/app/audioedit-cut-merge-trim/id1615542807" target="_blank" rel="noreferrer">App Store</a></div>
+            </div>
+          </article>
+
+          <article class="card app-card">
             <div class="app-media"><img src="content/dj-mix-pads3.png" alt="DJ Groove Pad screenshots" /></div>
             <div class="app-body">
               <div class="app-meta"><h3>DJ Groove Pad</h3><span class="year-pill">Audio</span></div>
@@ -590,11 +826,39 @@
           </article>
 
           <article class="card">
-            <h3>Language Keyboards for Apple Ecosystem</h3>
-            <p>Keyboard layouts, input systems, and language resources for 10+ languages with insufficient digital support, including iOS/macOS ergonomics and platform-ready datasets.</p>
+            <h3>System Keyboards in iOS 27 and Android 17</h3>
+            <p>Keyboard layouts, long-press mappings, and language data for underrepresented languages: Tuvan and Sakha keyboards in iOS 27, 50+ languages of the Russian Federation on the Russian keyboard in iOS 27.2, and a Tuvan layout in AOSP that shipped in Android 17.</p>
             <div class="tag-row">
-              <span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">CLDR</span><span class="tag">Keyboards</span>
+              <span class="tag">iOS</span><span class="tag">macOS</span><span class="tag">Android</span><span class="tag">Keyboards</span>
             </div>
+          </article>
+
+          <article class="card">
+            <h3>On-Device AI Translation</h3>
+            <p>Fine-tuned Gemma 4 into a Russian–Tuvan translator deployed on a server, and built a quantized model that runs offline on an iPhone XR. Models and code are open on Hugging Face and GitHub.</p>
+            <div class="tag-row">
+              <span class="tag">Gemma 4</span><span class="tag">LoRA</span><span class="tag">MLX</span><span class="tag">On-device</span>
+            </div>
+            <div class="link-row"><a class="small-link" href="https://huggingface.co/Agisight/" target="_blank" rel="noreferrer">Hugging Face</a><a class="small-link" href="https://github.com/Agisight/tyv-translation-mlx" target="_blank" rel="noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="card">
+            <h3>rf-keyboard-corpora</h3>
+            <!-- TODO (Ali): add the IEEE DataPort link to the link row below when you have it at hand. -->
+            <p>Open corpora, character frequencies, and long-press mappings for 53 Cyrillic-script languages of the Russian Federation: the data behind the long-press letters on the Russian keyboard in iOS 27.2. Also published on IEEE DataPort.</p>
+            <div class="tag-row">
+              <span class="tag">Dataset</span><span class="tag">Python</span><span class="tag">Open data</span><span class="tag">IEEE DataPort</span>
+            </div>
+            <div class="link-row"><a class="small-link" href="https://github.com/Agisight/rf-keyboard-corpora" target="_blank" rel="noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="card">
+            <h3>TyvaData</h3>
+            <p>Open Tuvan–Russian parallel corpus with 300K+ sentence pairs under CC BY 4.0, collected on Tyvan.ru together with linguists, journalists, and volunteers. Used to bring Tuvan to machine translation systems.</p>
+            <div class="tag-row">
+              <span class="tag">Parallel corpus</span><span class="tag">CC BY 4.0</span><span class="tag">NLP</span><span class="tag">Open data</span>
+            </div>
+            <div class="link-row"><a class="small-link" href="https://github.com/Agisight/TyvaData" target="_blank" rel="noreferrer">GitHub</a></div>
           </article>
 
           <article class="card">
@@ -645,7 +909,7 @@
           </article>
           <article class="card">
             <h3>AI and language technology</h3>
-            <p>Machine translation, language datasets, NLP pipelines, corpus validation, model integration, keyboard data, and language infrastructure, including Tuvan support across Google, Yandex, and Tyvan.ru.</p>
+            <p>Machine translation, language datasets, NLP pipelines, corpus validation, model fine-tuning and on-device deployment, keyboard data, and language infrastructure, including Tuvan support across Google, Yandex, and Tyvan.ru.</p>
           </article>
           <article class="card">
             <h3>Fintech and secure flows</h3>
@@ -659,7 +923,7 @@
       <div class="container">
         <div class="section-title">
           <h2>Credentials & continuous learning</h2>
-          <p>Hands-on progress across Google Cloud, Gemini, BigQuery, machine learning, AI-assisted development, and data systems.</p>
+          <p>Professional memberships, program committee service, and hands-on progress across Google Cloud, Gemini, BigQuery, machine learning, AI-assisted development, and data systems.</p>
         </div>
 
         <article class="card credential-card">
@@ -686,6 +950,22 @@
             <span class="badge-pill">Cloud AI</span>
           </div>
         </article>
+
+        <div class="grid card-grid-gap">
+          <article class="card">
+            <h3>Senior Member, IEEE</h3>
+            <p>Senior Member of the Institute of Electrical and Electronics Engineers. My keyboard dataset for Cyrillic-script languages is published on IEEE DataPort.</p>
+          </article>
+          <article class="card">
+            <h3>UNESCO CLDAI</h3>
+            <p>Member of the UNESCO Coalition for Linguistic Diversity in AI (CLDAI). Presented my keyboard work at its monthly meeting in November 2026.</p>
+          </article>
+          <article class="card">
+            <h3>WMT Program Committee</h3>
+            <p>Program Committee member for WMT 2025 and WMT 2026, the Conference on Machine Translation held at EMNLP.</p>
+            <div class="link-row"><a class="small-link" href="https://aclanthology.org/people/ali-kuzhuget/" target="_blank" rel="noreferrer">ACL Anthology</a><a class="small-link" href="https://scholar.google.com/citations?user=lAGskjoAAAAJ&amp;hl=en" target="_blank" rel="noreferrer">Google Scholar</a></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -701,7 +981,7 @@
             <div class="date">2023–Present</div>
             <div>
               <h3>Tyvan.ru / Independent & Open Source — Senior Software Engineer</h3>
-              <p>Built the AI Russian–Tuvan translator on Tyvan.ru, contributed to adding Tuvan language support to Google and Yandex translation systems, shipped 4 production mobile apps and 2 macOS apps, designed custom keyboard/input systems for 10+ languages, and contributed to ACL/WMT language technology publications.</p>
+              <p>Built the AI Russian–Tuvan translator on Tyvan.ru, contributed to adding Tuvan language support to Google and Yandex translation systems, designed keyboards that shipped in iOS 27, iOS 27.2, and Android 17, built and shipped mobile and macOS apps including Nomad Play, Top5, TalentMaster, and StoryStudio, and contributed to ACL/WMT language technology publications.</p>
             </div>
           </div>
           <div class="timeline-item">
@@ -760,14 +1040,40 @@
           <article class="card">
             <h3>WMT 2025 / ACL</h3>
             <p>Co-author of SMOL: Professionally Translated Parallel Data for 115 Under-represented Languages.</p>
+            <div class="link-row"><a class="small-link" href="https://aclanthology.org/2025.wmt-1.85/" target="_blank" rel="noreferrer">ACL Anthology</a></div>
           </article>
           <article class="card">
             <h3>WMT 2024 / ACL</h3>
             <p>Co-author of Enhancing Tuvan Language Resources through the FLORES Dataset.</p>
+            <div class="link-row"><a class="small-link" href="https://aclanthology.org/2024.wmt-1.46/" target="_blank" rel="noreferrer">ACL Anthology</a></div>
           </article>
           <article class="card">
             <h3>Open source & standards</h3>
-            <p>Contributor to language technology, Wikipedia infrastructure, AOSP keyboard work, Unicode CLDR, and major translation platform resources, including Tuvan support in Google, Yandex, and Tyvan.ru.</p>
+            <p>Contributor to language technology, Wikipedia infrastructure, AOSP LatinIME (Tuvan layout, shipped in Android 17), Unicode CLDR, and major translation platform resources, including Tuvan support in Google, Yandex, and Tyvan.ru.</p>
+            <div class="link-row"><a class="small-link" href="https://github.com/Agisight" target="_blank" rel="noreferrer">GitHub</a><a class="small-link" href="https://huggingface.co/Agisight/" target="_blank" rel="noreferrer">Hugging Face</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="talks">
+      <div class="container">
+        <div class="section-title">
+          <h2>Talks & recognition</h2>
+          <p>Presenting the keyboard and language data work to international and community audiences.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>UNESCO CLDAI · November 2026</h3>
+            <p>Presented my keyboard work for languages of the Russian Federation, including the Tuvan and Sakha keyboards in iOS 27, at the monthly meeting of the UNESCO Coalition for Linguistic Diversity in AI on November 25, 2026.</p>
+          </article>
+          <article class="card">
+            <h3>Strategic sessions on IT and languages</h3>
+            <p>Spoke twice about iOS keyboards and my keyboard dataset at the strategic sessions «Информационные технологии и языки народов России» (information technologies and the languages of the peoples of the Russian Federation), organized by Дом народов России together with Yandex.</p>
+          </article>
+          <article class="card">
+            <h3>«Ел татары 2026»</h3>
+            <p>Received a diploma of «Ел татары 2026», the top-100 list by Миллиард.Татар. My Tatar keyboard for iOS and macOS was one of 10 projects in the “Best Tatar language and IT project” nomination.</p>
           </article>
         </div>
       </div>

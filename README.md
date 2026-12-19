@@ -18,6 +18,21 @@ content/
   dj-mix-pads3.png
 ```
 
+## Image slots (optional files)
+
+`index.html` has three image slots. Each slot stays hidden until its file is in `content/`:
+
+```text
+content/
+  ios27-keyboard.png      your own iPhone screenshot of the iOS 27 keyboard (portrait)
+  google-translate.svg    official Google Translate logo file
+  gemini.svg              official Gemini logo file
+```
+
+To see where the missing images will appear, open the page with `?slots` at the end of the address, for example `index.html?slots`.
+
+Five app cards (Nomad Play, Top5, TalentMaster, StoryStudio, AudioEdit for Mac) use a text cover. A comment above each cover in `index.html` shows how to swap in a screenshot.
+
 ## Publish on GitHub Pages
 
 ### Option 1: User site
